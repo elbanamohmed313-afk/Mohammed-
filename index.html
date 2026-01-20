@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="mainHtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOHMED | Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #050810; --card: #0d121f; --border: rgba(255,255,255,0.08);
+            --text: #ffffff; --text-dim: #94a3b8; --accent: linear-gradient(135deg, #8b5cf6, #3b82f6);
+            --nav-bg: rgba(13,18,31,0.95);
+        }
+        .light-mode {
+            --bg: #f3f4f6; --card: #ffffff; --border: rgba(0,0,0,0.1);
+            --text: #111827; --text-dim: #4b5563; --nav-bg: rgba(255,255,255,0.95);
+        }
+
+        body { background-color: var(--bg); color: var(--text); font-family: 'Segoe UI', sans-serif; margin: 0; transition: 0.4s; overflow-x: hidden; }
+
+        .top-controls { position: fixed; top: 15px; width: 100%; display: flex; justify-content: flex-end; gap: 10px; z-index: 1000; padding-right: 20px; box-sizing: border-box; }
+        .ctrl-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 10px; border-radius: 12px; cursor: pointer; backdrop-filter: blur(10px); border: 1px solid var(--border); }
+
+        .container { max-width: 450px; margin: 70px auto 100px; padding: 20px; }
+
+        .page { display: none; animation: fadeIn 0.4s ease-out; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 25px; margin-bottom: 20px; position: relative; }
+        .name-style { font-size: 35px; font-weight: 800; background: var(--accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 10px 0; }
+        
+        .header-info { display: flex; gap: 15px; margin-top: 10px; font-size: 13px; color: var(--text-dim); }
+        .header-info span i { color: #8b5cf6; margin-left: 5px; }
+
+        .work-item { background: rgba(255,255,255,0.03); padding: 15px; border-radius: 18px; border-right: 4px solid #8b5cf6; margin-bottom: 12px; display: flex; align-items: center; gap: 15px; text-decoration: none; color: inherit; transition: 0.3s; }
+        .work-item:hover { background: rgba(255,255,255,0.08); transform: scale(1.02); }
+        [dir="ltr"] .work-item { border-right: none; border-left: 4px solid #8b5cf6; }
+        .work-item i { font-size: 20px; color: #8b5cf6; }
+
+        .skill-tag { background: rgba(139, 92, 246, 0.1); color: #818cf8; padding: 8px 18px; border-radius: 50px; font-size: 13px; margin: 5px; display: inline-block; border: 1px solid rgba(139, 92, 246, 0.2); font-weight: 500; }
+
+        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--nav-bg); border-top: 1px solid var(--border); backdrop-filter: blur(20px); display: flex; justify-content: space-around; padding: 12px 0; z-index: 1000; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: var(--text-dim); font-size: 11px; transition: 0.3s; }
+        .nav-item.active { color: #8b5cf6; transform: translateY(-3px); }
+        .nav-item i { font-size: 22px; margin-bottom: 4px; }
+
+        .fab-wrapper { position: fixed; bottom: 85px; left: 20px; display: flex; flex-direction: column-reverse; gap: 12px; z-index: 999; }
+        .social-btn { width: 45px; height: 45px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); color: var(--text); display: none; align-items: center; justify-content: center; font-size: 18px; transition: 0.3s; }
+        .social-btn.show { display: flex; animation: pop 0.3s ease forwards; }
+        .main-fab { width: 55px; height: 55px; border-radius: 50%; background: var(--accent); color: white; border: none; font-size: 22px; cursor: pointer; transition: 0.3s; }
+
+        @keyframes pop { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
+        .rights { text-align: center; font-size: 10px; color: var(--text-dim); padding-bottom: 20px; }
+    </style>
+</head>
+<body onload="initSite()">
+
+    <div class="top-controls">
+        <button class="ctrl-btn" onclick="toggleTheme()"><i class="fas fa-moon" id="theme-icon"></i></button>
+        <select class="ctrl-btn" onchange="changeLang(this.value)">
+            <option value="ar">العربية 🇪🇬</option>
+            <option value="en">English 🇺🇸</option>
+        </select>
+    </div>
+
+    <div class="container">
+        <div id="home-page" class="page active">
+            <div class="card">
+                <div style="width: 55px; height: 55px; background: var(--accent); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; color: white;">M</div>
+                <h1 class="name-style">MOHMED</h1>
+                <div class="header-info">
+                    <span><i class="fas fa-map-marker-alt"></i> <span id="t-country">مصر - الشرقيه - الزقازيق</span></span>
+                    <span><i class="fas fa-user-clock"></i> <span id="t-age">14 سنة</span></span>
+                </div>
+                <p id="t-bio" style="margin-top: 20px; line-height: 1.6; color: var(--text-dim);">
+                    مبرمج متخصص في تطوير بوتات التليجرام والديسكورد وبناء المواقع التعريفية الحديثة.
+                </p>
+            </div>
+            <div class="card">
+                <h3 id="t-spec">تخصصاتي</h3>
+                <div class="work-item">
+                    <i class="fas fa-robot"></i>
+                    <div>
+                        <b id="t-bot">مبرمج بوتات (Bots)</b>
+                        <p id="t-bot-desc" style="font-size: 13px; color: var(--text-dim); margin: 5px 0 0;">برمجه أنظمة اتمتة وحمايه ذكية للسيرفرات والقنوات.</p>
+                    </div>
+                </div>
+                <div class="work-item">
+                    <i class="fas fa-code"></i>
+                    <div>
+                        <b id="t-web">مطور مواقع (Web)</b>
+                        <p id="t-web-desc" style="font-size: 13px; color: var(--text-dim); margin: 5px 0 0;">تصميم واجهات مستخدم جذابة ومواقع بورتفوليو احترافية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="skills-page" class="page">
+            <div class="card">
+                <h3 id="t-skills">لغات البرمجة والتقنيات</h3>
+                <div style="margin-top: 15px;">
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">TypeScript</span>
+                    <span class="skill-tag">C++</span>
+                    <span class="skill-tag">HTML5</span>
+                    <span class="skill-tag">CSS3</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">MongoDB</span>
+                </div>
+                    
+                    <span class="skill-tag">مو كله اتقنه 🫣</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="contact-page" class="page">
+            <div class="card">
+                <h3 id="t-contact-title">تواصل معي</h3>
+                <a href="https://discord.com/users/1251047404636078112" class="work-item" target="_blank">
+                    <i class="fab fa-discord"></i>
+                    <div>
+                        <b>Discord</b>
+                        <p style="font-size: 13px; color: var(--text-dim);" id="t-disc-user">حسابي الشخصي</p>
+                    </div>
+                </a>
+                <a href="https://t.me/YourUser" class="work-item" target="_blank">
+                    <i class="fab fa-telegram"></i>
+                    <div>
+                        <b>Telegram</b>
+                        <p style="font-size: 13px; color: var(--text-dim);">@MOHMED_DEV</p>
+                    </div>
+                </a>
+                <a href="elbanamohmed37@gmail.com" class="work-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <b>Email</b>
+                        <p style="font-size: 13px; color: var(--text-dim);">elbanamohmed37@gmail.com</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="rights" id="t-rights">© 2026 جميع الحقوق محفوظة لمحمد</div>
+    </div>
+
+    <div class="fab-wrapper">
+        <button class="main-fab" onclick="toggleSocials()" id="fabBtn"><i class="fas fa-plus"></i></button>
+        <a href="https://t.me/MOHMED_DEV" target="_blank" class="social-btn" style="color: #229ED9;"><i class="fab fa-telegram-plane"></i></a>
+        <a href="https://wa.me/+201000253196" target="_blank" class="social-btn" style="color: #25D366;"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+    <div class="bottom-nav">
+        <a href="javascript:void(0)" class="nav-item active" onclick="showPage('home-page', this)">
+            <i class="fas fa-home"></i><span id="n-home">الرئيسية</span>
+        </a>
+        <a href="javascript:void(0)" class="nav-item" onclick="showPage('skills-page', this)">
+            <i class="fas fa-laptop-code"></i><span id="n-skills">مهاراتي</span>
+        </a>
+        <a href="javascript:void(0)" class="nav-item" onclick="showPage('contact-page', this)">
+            <i class="fas fa-paper-plane"></i><span id="n-contact">تواصل</span>
+        </a>
+    </div>
+
+    <script>
+        const langData = {
+            ar: {
+                country: "مصر - الشرقيه - الزقازيق", age: "14 سنة", 
+                bio: "مبرمج متخصص في تطوير بوتات التليجرام والديسكورد وبناء المواقع التعريفية الحديثة.",
+                spec: "تخصصاتي", bot: "مبرمج بوتات (Bots)", 
+                botD: "بناء أنظمة أتمتة وحماية ذكية للسيرفرات والقنوات.",
+                web: "مطور مواقع (Web)", 
+                webD: "تصميم واجهات مستخدم جذابة ومواقع بورتفوليو احترافية.",
+                skillsT: "لغات البرمجة والتقنيات",
+                contactT: "تواصل معي",
+                discUser: "حسابي الشخصي",
+                rights: "© 2026 جميع الحقوق محفوظة لمحمد",
+                nh: "الرئيسية", ns: "مهاراتي", nc: "تواصل", dir: "rtl"
+            },
+            en: {
+                country: "Egypt - Sharqia - Zagazig ", age: "14 Years", 
+                bio: "Programmer specializing in Telegram & Discord bots and building modern portfolio websites.",
+                spec: "Specializations", bot: "Bot Developer", 
+                botD: "Building smart automation and protection systems.",
+                web: "Web Developer", 
+                webD: "Designing attractive user interfaces and professional portfolios.",
+                skillsT: "Programming Languages",
+                contactT: "Contact Me",
+                discUser: "My Personal Account",
+                rights: "© 2026 All Rights Reserved to MOHMED",
+                nh: "Home", ns: "Skills", nc: "Contact", dir: "ltr"
+            }
+        };
+
+        function changeLang(l) {
+            const d = langData[l];
+            document.getElementById('mainHtml').dir = d.dir;
+            document.getElementById('t-country').innerText = d.country;
+            document.getElementById('t-age').innerText = d.age;
+            document.getElementById('t-bio').innerText = d.bio;
+            document.getElementById('t-spec').innerText = d.spec;
+            document.getElementById('t-bot').innerText = d.bot;
+            document.getElementById('t-bot-desc').innerText = d.botD;
+            document.getElementById('t-web').innerText = d.web;
+            document.getElementById('t-web-desc').innerText = d.webD;
+            document.getElementById('t-skills').innerText = d.skillsT;
+            document.getElementById('t-contact-title').innerText = d.contactT;
+            document.getElementById('t-disc-user').innerText = d.discUser;
+            document.getElementById('t-rights').innerText = d.rights;
+            document.getElementById('n-home').innerText = d.nh;
+            document.getElementById('n-skills').innerText = d.ns;
+            document.getElementById('n-contact').innerText = d.nc;
+        }
+
+        function showPage(p, el) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(p).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function toggleTheme() { document.body.classList.toggle('light-mode'); }
+        function toggleSocials() {
+            const btns = document.querySelectorAll('.social-btn');
+            btns.forEach(b => b.classList.toggle('show'));
+            const f = document.getElementById('fabBtn');
+            f.style.transform = f.style.transform === 'rotate(45deg)' ? 'rotate(0deg)' : 'rotate(45deg)';
+        }
+        function initSite() { console.log("Site Loaded Successfully"); }
+    </script>
+</body>
+</html>
